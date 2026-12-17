@@ -29,3 +29,4 @@ git rev-parse HEAD
 - [ ] Pesan commit sesuai Conventional Commits
 - [ ] Hash remote sama dengan lokal (`git ls-remote origin HEAD`)
 - [ ] Jika PR dibuat: branch → push → open PR → merge → hapus branch
+
