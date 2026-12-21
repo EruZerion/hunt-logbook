@@ -40,6 +40,12 @@ Fatalis, Great Sword, Dragon, 22:14, 2, Fatalis Eye x1
 Kushala Daora, Insect Glaive, Ice, 09:51, 0, Daora Gem x1
 ```
 
+## 📸 Preview
+
+![Preview Hunt Logbook](docs/preview-hunt-logbook.png)
+
+<sub>Ringkasan visual dari README.</sub>
+
 ## Roadmap
 
 - [ ] Tulis skema log hunt (kolom & tipe data)
