@@ -18,10 +18,9 @@ Catatan untuk menelusuri **material** dan **target crafting** saat mengumpulkan 
 
 ## Ekspor CSV
 
-Ekspor data ke CSV agar bisa dibuka di Excel:
-
+Ekspor data ke CSV agar bisa dibuka di Excel (hanya via `python scripts/hunt_log.py data/contoh-hunt.csv`). Tidak ada flag `--export` di script; hasil bisa diarahkan ke file dengan redirection:
 ```bash
-python -m scripts/hunt_log.py data/contoh-hunt.csv --export examples/material-export.csv
+python scripts/hunt_log.py data/contoh-hunt.csv > examples/material-export.csv
 ```
 
 ## Checklist
