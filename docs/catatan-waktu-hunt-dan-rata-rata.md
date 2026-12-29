@@ -12,7 +12,7 @@ Skrip `scripts/hunt_log.py` merangkum log hunt dari CSV. Dua fungsi kecil di dal
 | `90` | `90` | `00:01:30` |
 | `99:99` | `6039` | `01:40:39` |
 
-Aturannya sederhana: teks dipecah pada `:`, setiap bagian diubah ke `int`, lalu bagian yang kurang dari tiga ditambahi `0` di depan. Artinya `22:14` dibaca **22 menit 14 detik**, bukan 22 jam 14 menit. Tidak ada validasi rentang, jadi `99:99` diterima apa adanya (99 menit 99 detik).
+Aturannya sederhana: teks dipecah pada `:`, setiap bagian diubah ke `int`, lalu bagian yang kurang dari tiga ditambahi `0` di depan. Artinya `22:14` dibaca **22 menit 14 detik**, bukan 22 jam 14 menit, dan satu angka tanpa `:` (misalnya `90`) berarti **90 detik**. Tidak ada validasi rentang, jadi `99:99` diterima apa adanya (99 menit 99 detik).
 
 ## Rata-rata per monster
 
@@ -25,6 +25,8 @@ rata = data["waktu"] // data["hunt"]
 Karena `//`, sisa detik dibuang ke bawah. Dua hunt `10:00` dan `11:00` menghasilkan rata-rata `00:10:30`, bukan `00:10:30.5`.
 
 ## Contoh kode
+
+Dijalankan dari root repo (folder yang berisi `scripts/`):
 
 ```python
 import sys
