@@ -20,7 +20,7 @@ monster,senjata,elemen,waktu,mati,catatan
 
 ## Contoh: baris dengan koma di catatan
 
-CSV dengan quoting standar tetap aman dibaca `csv.DictReader`:
+Kolom `catatan` tidak dibaca oleh `scripts/hunt_log.py` - isinya hanya untuk dibaca manusia. Meski begitu, tetap apit dengan tanda kutip agar baris tidak bergeser saat dibuka di Excel. CSV dengan quoting standar tetap aman dibaca `csv.DictReader`:
 
 ```csv
 monster,senjata,elemen,waktu,mati,catatan
@@ -41,7 +41,7 @@ else:
     print("Aman: tidak ada BOM")
 ```
 
-Bila file memang harus memakai BOM, buka dengan `encoding="utf-8-sig"` agar BOM tidak ikut menjadi nama kolom:
+Bila file memang harus memakai BOM, buka dengan `encoding="utf-8-sig"` agar BOM tidak ikut menjadi nama kolom. Cara paling konsisten adalah meniru `load()` di `scripts/hunt_log.py`:
 
 ```python
 import csv
@@ -49,6 +49,16 @@ import csv
 with open("data/contoh-hunt.csv", newline="", encoding="utf-8-sig") as fh:
     rows = list(csv.DictReader(fh))
 print(rows[0]["monster"])
+```
+
+Atau, dari root repo, impor fungsi yang sudah ada:
+
+```python
+import sys
+sys.path.insert(0, "scripts")
+from hunt_log import load
+
+rows = load("data/contoh-hunt.csv")
 ```
 
 ## Checklist
